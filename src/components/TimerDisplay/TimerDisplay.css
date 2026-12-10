@@ -23,8 +23,6 @@
     font-variant-numeric: tabular-nums lining-nums;
     line-height: 0.88;
     letter-spacing: -0.055em;
-    user-select: none;
-
     text-shadow: 0 0 18px hsl(var(--ambient-hue) 100% 74% / 0.1),
                  0 0 52px hsl(var(--ambient-hue-secondary) 100% 72% / 0.055);
 }

@@ -1,6 +1,6 @@
 //File name: TimeField.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 9 December 2026
 //Description: This file contains the time field for the timer React project.
 
 import { useRef, useId } from "react";
@@ -9,8 +9,7 @@ import "./TimeField.css";
 export default function TimeField({ label, value, max = Number.MAX_SAFE_INTEGER, onChange })
 {
   const generatedId = useId();
-  const id = `time-${label}-${generatedId}`;
-  const labelId = `${id}-label`;
+  const id = `time-field-${generatedId}`;
   const descriptionId = `${id}-description`;
 
   const startY = useRef(0);
@@ -57,7 +56,7 @@ export default function TimeField({ label, value, max = Number.MAX_SAFE_INTEGER,
     onChange(nextValue);
   };
 
-  const handlePointerUp = (event) =>
+  const finishPointer = (event) =>
   {
     if (event.pointerId !== activePointerId.current)
     {
@@ -70,11 +69,6 @@ export default function TimeField({ label, value, max = Number.MAX_SAFE_INTEGER,
     {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
-  };
-
-  const handleLostPointerCapture = () =>
-  {
-    activePointerId.current = null;
   };
 
   const handleChange = (event) =>
@@ -112,12 +106,14 @@ export default function TimeField({ label, value, max = Number.MAX_SAFE_INTEGER,
       className="time-field"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onLostPointerCapture={handleLostPointerCapture}
+      onPointerUp={finishPointer}
+      onPointerCancel={finishPointer}
+      onLostPointerCapture={() => {
+        activePointerId.current = null;
+      }}
       title={`Adjust ${fieldName.toLowerCase()} by dragging or using the arrow keys`}
     >
-      <label id={labelId} htmlFor={id} className="time-field-sr-only">
+      <label htmlFor={id} className="time-field-sr-only">
         {fieldName}
       </label>
       <span id={descriptionId} className="time-field-sr-only">

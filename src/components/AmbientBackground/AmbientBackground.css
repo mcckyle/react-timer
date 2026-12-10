@@ -27,7 +27,7 @@
     background-image: radial-gradient(
         circle,
         rgb(255 255 255 / 0.65) 0.4px,
-        transparent 0.8px
+        transparent 0.85px
     );
     background-size: 5px 5px;
     mix-blend-mode: soft-light;
@@ -46,22 +46,22 @@
         0
     );
     background: radial-gradient(
-        ellipse 48% 52% at 50% 48%,
+        ellipse 48% 50% at 50% 48%,
         hsl(var(--ambient-hue, 218) 85% 48% / 0.09),
         transparent 78%
     ),
     radial-gradient(
-        ellipse 55% 82% at 0% 48%,
-        hsl(198 100% 48% / 0.29),
+        ellipse 54% 82% at 0% 45%,
+        hsl(195 100% 48% / 0.29),
         transparent 76%
     ),
     radial-gradient(
-        ellipse 54% 82% at 100% 37%,
+        ellipse 54% 82% at 100% 38%,
         hsl(312 100% 49% / 0.27),
         transparent 77%
     ),
     radial-gradient(
-        ellipse 70% 52% at 50% 110%,
+        ellipse 72% 55% at 50% 110%,
         hsl(270 100% 49% / 0.19),
         transparent 80%
     ),
@@ -182,7 +182,7 @@
 .ambient-nebula
 {
     position: absolute;
-    inset: -22%;
+    inset: -20%;
     border-radius: 50%;
     pointer-events: none;
     background-repeat: no-repeat;
@@ -213,7 +213,7 @@
     ),
     radial-gradient(
         ellipse 48% 21% at 52% 48%,
-        hsl(var(--ambient-hue) 100% 76% / 0.09),
+        hsl(var(--ambient-hue, 218) 100% 76% / 0.09),
         transparent 84%
     );
     filter: blur(62px) saturate(155%);
@@ -344,6 +344,23 @@
 }
 
 /* LIGHT THEME STYLES. */
+:root[data-theme="light"] .ambient-space
+{
+    .ambient-space
+    {
+        background: radial-gradient(
+            ellipse 55% 65% at 5% 35%,
+            hsl(195 85% 78% / 0.32),
+            transparent 78%
+        ),
+        radial-gradient(
+            ellipse 55% 65% at 95% 35%,
+            hsl(300 70% 85% / 0.3),
+            transparent 80%
+        ),
+        linear-gradient(125deg, #eaf2fb 0%, #f3f1fb 52%, #f8edf7 100%);
+    }
+}
 :root[data-theme="light"] .ambient-stars
 {
     opacity: 0.28;
@@ -354,7 +371,7 @@
 }
 :root[data-theme="light"] .ambient-vignette
 {
-    opacity: 0.2;
+    opacity: 0.12;
 }
 
 /* ====================================

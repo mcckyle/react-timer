@@ -1,6 +1,6 @@
 //File name: ThemeContext.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 9 December 2026
 //Description: This file contains the theming context component for the timer React project.
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useLayoutEffect } from "react";
@@ -13,14 +13,18 @@ const THEMES = Object.freeze({
   DARK: "dark"
 });
 const THEME_COLORS = Object.freeze({
-  light: "#f7f9fc",
-  dark: "#05070a"
+  light: "#f3f7fc",
+  dark: "#060916"
 });
 
 function getSystemTheme()
 {
-  const media = window.matchMedia?.(DARK_MEDIA_QUERY);
-  return media?.matches ? THEMES.DARK : THEMES.LIGHT;
+  if (typeof window === "undefined")
+  {
+    return THEMES.DARK;
+  }
+
+  return window.matchMedia?.(DARK_MEDIA_QUERY)?.matches ? THEMES.DARK : THEMES.LIGHT;
 }
 
 function getInitialTheme()
@@ -53,13 +57,15 @@ function applyTheme(theme)
   const root = document.documentElement;
 
   root.dataset.theme = theme;
-  root.style.colorScheme = theme;
 
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor)
-  {
-    themeColor.content = THEME_COLORS[theme];
-  }
+  //Keep browser chrome synchronized with the application.
+  const themeColor = THEME_COLORS[theme];
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach(meta =>
+    {
+      meta.content = themeColor;
+    });
 }
 
 function saveTheme(theme)
@@ -70,7 +76,7 @@ function saveTheme(theme)
   }
   catch
   {
-    //Local storage unavailable...
+    //Theme selection remains functional without persistence.
   }
 }
 
@@ -89,21 +95,14 @@ export function ThemeProvider({ children })
   //Toggle and persist the selected theme.
   const toggleTheme = useCallback(() =>
   {
-    setTheme(currentTheme =>
-    {
-      const nextTheme =
-      currentTheme === THEMES.DARK
-      ? THEMES.LIGHT
-      : THEMES.DARK;
+    const nextTheme = theme === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK;
+    hasManualTheme.current = true;
+    saveTheme(nextTheme);
+    setTheme(nextTheme);
+  }, [theme]);
 
-      hasManualTheme.current = true;
-      saveTheme(nextTheme);
-      return nextTheme;
-    });
-  }, []);
-
-  //Follow the operating-system preferences until
-  //the user explicitly selects a theme.
+  //Follow operating-system preferences until
+  //the user explicitly selects an application theme.
   useEffect(() =>
   {
     if (hasManualTheme.current)
@@ -127,7 +126,7 @@ export function ThemeProvider({ children })
       setTheme(event.matches ? THEMES.DARK : THEMES.LIGHT);
     };
 
-    //Support modern and older browsers.
+    //Modern browser support.
     if (media.addEventListener)
     {
       media.addEventListener("change", handleSystemTheme);
@@ -135,9 +134,12 @@ export function ThemeProvider({ children })
       return () => media.removeEventListener("change", handleSystemTheme);
     }
 
-    media.addListener(handleSystemTheme);
-
-    return () => media.removeListener(handleSystemTheme);
+    //Legacy browser support.
+    if (media.addListener)
+    {
+      media.addListener(handleSystemTheme);
+      return () => media.removeListener(handleSystemTheme);
+    }
   }, []);
 
   const value = useMemo(
@@ -149,7 +151,7 @@ export function ThemeProvider({ children })
 
   return (
     <ThemeContext.Provider value={value}>
-    {children}
+      {children}
     </ThemeContext.Provider>
   );
 };

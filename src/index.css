@@ -51,27 +51,6 @@ p { margin: 0; }
 :focus-visible { outline: 2px solid color-mix(in oklab, var(--accent), white 18%); outline-offset: 4px; }
 
 /* ====================================
-   NOSCRIPT MESSAGE STYLES.
-======================================= */
-.noscript
-{
-  inline-size: min(calc(100% - 2rem), 28rem);
-  margin: 3rem auto;
-  padding: 1rem 1.25rem;
-
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-soft);
-
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-/* ====================================
    GLOBAL REDUCED MOTION STYLES.
 ======================================= */
 @media (prefers-reduced-motion: reduce)

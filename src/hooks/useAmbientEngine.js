@@ -1,6 +1,6 @@
 //File name: useAmbientEngine.js
 //Author: Kyle McColgan
-//Date: 11 November 2026
+//Date: 9 December 2026
 //Description: This file contains the background hook component for the timer React project.
 
 import { useMemo } from "react";
@@ -36,7 +36,7 @@ export function useAmbientEngine({ duration, timeLeft, visualTimeLeft, running }
     //Falling back to timeLeft keeps the hook
     //compatible with callers that have not yet
     //been migrated.
-    const currentTime = typeof visualTimeLeft === "number"
+    const currentTime = Number.isFinite(visualTimeLeft)
       ? visualTimeLeft
       : timeLeft;
 

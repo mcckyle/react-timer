@@ -1,9 +1,9 @@
 //File name: TimerHeader.jsx
 //Author: Kyle McColgan
-//Date: 25 November 2026
+//Date: 9 December 2026
 //Description: This file contains the timer header component for the timer React project.
 
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Clock3, CircleGauge } from "lucide-react";
 import DurationPicker from "../DurationPicker/DurationPicker.jsx";
 import PastTimers from "../PastTimers/PastTimers.jsx";
 import "./TimerHeader.css";
@@ -46,19 +46,19 @@ export default function TimerHeader({
         >
           <button
             type="button"
-            aria-label="Use digital timer"
+            aria-label="Digital display"
             aria-pressed={mode === "digital"}
             onClick={() => setMode("digital")}
           >
-            <span aria-hidden="true">00:00</span>
+            <Clock3 aria-hidden="true" />
           </button>
           <button
             type="button"
-            aria-label="Use visual timer"
+            aria-label="Visual display"
             aria-pressed={mode === "visual"}
             onClick={() => setMode("visual")}
           >
-            <span aria-hidden="true">◐</span>
+            <CircleGauge aria-hidden="true" />
           </button>
         </div>
       </div>

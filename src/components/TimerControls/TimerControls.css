@@ -49,6 +49,7 @@
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: -0.015em;
+    touch-action: manipulation;
 
     transition: transform 180ms var(--ease-fluid),
                 color 250ms var(--ease-standard),
@@ -56,8 +57,6 @@
                 border-color 300ms var(--ease-standard),
                 box-shadow 400ms var(--ease-fluid);
 }
-/* Pressed state takes precedence over hover. */
-.timer .timer-control:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
 
 /* ====================================
    TIMERCONTROLS PRIMARY ACTION STYLES.
@@ -84,13 +83,14 @@
    TIMERCONTROLS DISABLED STATE STYLES.
 ======================================= */
 .timer .timer-control:disabled { cursor: not-allowed; opacity: 0.35; }
+/* Pressed state takes precedence over hover. */
+.timer .timer-control:active:not(:disabled) { transform: translateY(1px) scale(0.975); }
 
 /* TimerControls Hover Lift For Desktop Styles. */
 @media (hover: hover)
 {
     .timer .timer-control:hover:not(:disabled)
     {
-        color: var(--text);
         transform: translateY(-1px)
     }
     .timer .timer-control-primary:hover:not(:disabled)
@@ -103,6 +103,7 @@
     {
         background: rgb(255 255 255 / 0.045);
         border-color: color-mix(in srgb, var(--border-subtle) 65%, var(--accent) 35%);
+        color: var(--text);
     }
 }
 

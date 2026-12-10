@@ -46,7 +46,7 @@
 /* ====================================
    TIMERHEADER SHARED GLASS SURFACE STYLES.
 ======================================= */
-.timer-header .timer-glass
+.timer .timer-glass
 {
     background: color-mix(in srgb, var(--surface-glass) 86%, transparent);
     border: 1px solid var(--border-subtle);
@@ -84,14 +84,15 @@
     background: transparent;
     color: var(--text-muted);
 
-    font-family: inherit;
-    font-size: 0.59rem;
-    font-weight: 650;
-    line-height: 1;
-
     transition: color 180ms var(--ease-standard),
                 background-color 220ms var(--ease-standard),
                 transform 160ms var(--ease-fluid);
+}
+.timer-header-mode button svg
+{
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    stroke-width: 1.8;
 }
 .timer-header-mode button[aria-pressed="true"]
 {

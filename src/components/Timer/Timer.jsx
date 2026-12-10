@@ -1,10 +1,10 @@
 //File name: Timer.jsx
 //Author: Kyle McColgan
-//Date: 18 November 2026
+//Date: 9 December 2026
 //Description: This file contains the parent timer component for the timer React project.
 
 import { useState, useEffect, useRef } from "react";
-import { useTimer, DEFAULT_DURATION } from "../../hooks/useTimer";
+import { useTimer } from "../../hooks/useTimer";
 import { useAmbientEngine } from "../../hooks/useAmbientEngine";
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 import { useCompletionSound } from "../../hooks/useCompletionSound";
@@ -19,16 +19,16 @@ import "./Timer.css";
 
 const COMPLETION_DURATION = 1100;
 
-const Timer = ({ toggleTheme }) =>
+function Timer()
 {
   const { duration, setDuration, timeLeft, visualTimeLeft, setTimeLeft, running, start, pause, reset, pastTimers, clearPastTimers } = useTimer();
-  const { theme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   const [showHistory, setShowHistory] = useState(false);
   const [mode, setMode] = useState("digital"); //"digital" || "visual".
   const [completed, setCompleted] = useState(false);
-  const prevTimeRef = useRef(timeLeft);
-  const resetDisabled = (timeLeft === duration) && !running;
+  const previousTimeRef = useRef(timeLeft);
+  const resetDisabled = timeLeft === duration && !running;
   const className = [
     "timer",
     running && "is-running",
@@ -43,10 +43,10 @@ const Timer = ({ toggleTheme }) =>
   //Detect the transition from positive remaining time to zero.
   useEffect(() =>
   {
-    const previousTime = prevTimeRef.current;
+    const previousTime = previousTimeRef.current;
 
     //Track every change before evaluating the transition.
-    prevTimeRef.current = timeLeft;
+    previousTimeRef.current = timeLeft;
 
     if (timeLeft > 0)
     {
@@ -54,7 +54,7 @@ const Timer = ({ toggleTheme }) =>
       return;
     }
 
-    //Only trigger completion when crossing from positive remaining time to zero.
+    //Prevent repeated completion events.
     if (previousTime <= 0)
     {
       return;
