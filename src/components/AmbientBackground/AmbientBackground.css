@@ -23,7 +23,6 @@
     z-index: 5;
     inset: 0;
     opacity: 0.016;
-    pointer-events: none;
     background-image: radial-gradient(
         circle,
         rgb(255 255 255 / 0.65) 0.4px,
@@ -94,7 +93,7 @@
       radial-gradient(circle, rgb(218 202 255 / 0.34) 0.5px, transparent 1px),
       radial-gradient(circle, rgb(255 255 255 / 0.28) 0.45px, transparent 0.9px);
 
-    animation: ambient-stars-far-drift 520s linear infinite;
+    animation: ambient-stars-far 520s linear infinite;
 }
 .ambient-stars-mid
 {
@@ -108,7 +107,7 @@
       radial-gradient(circle, rgb(224 205 255 / 0.66) 0.7px, transparent 1.3px),
       radial-gradient(circle, rgb(190 218 255 / 0.52) 0.6px, transparent 1.2px);
 
-    animation: ambient-stars-mid-drift 390s linear infinite;
+    animation: ambient-stars-mid 390s linear infinite;
 }
 .ambient-stars-near
 {
@@ -140,7 +139,7 @@
         transparent 2.5px
     );
 
-    animation: ambient-stars-near-drift 310s linear infinite;
+    animation: ambient-stars-near 310s linear infinite;
 }
 .ambient-stars-bright
 {
@@ -173,7 +172,7 @@
         transparent 2.7px
     );
 
-    animation: ambient-stars-bright-drift 440s linear infinite;
+    animation: ambient-stars-bright 440s linear infinite;
 }
 
 /* ====================================
@@ -216,13 +215,12 @@
         hsl(var(--ambient-hue, 218) 100% 76% / 0.09),
         transparent 84%
     );
-    filter: blur(62px) saturate(155%);
+    filter: blur(var(--ambient-blur-soft, 146px)) saturate(155%);
 
-    animation: ambient-nebula-back 260s var(--ease-fluid) infinite;
+    animation: ambient-nebula-back 260s var(--ease-fluid, ease-in-out) infinite;
 }
 .ambient-nebula-mid
 {
-    inset: -20%;
     opacity: calc(0.66 + var(--ambient-energy, 0) * 0.15);
     background: radial-gradient(
         ellipse 26% 21% at 17% 42%,
@@ -244,10 +242,10 @@
         hsl(284 100% 74% / 0.15),
         transparent 82%
     );
-    filter: blur(46px) saturate(165%);
+    filter: blur(var(--ambient-blur-soft, 146px)) saturate(165%);
     mix-blend-mode: screen;
 
-    animation: ambient-nebula-mid 215s var(--ease-fluid) infinite reverse;
+    animation: ambient-nebula-mid 215s var(--ease-fluid, ease-in-out) infinite reverse;
 }
 .ambient-nebula-front
 {
@@ -273,10 +271,10 @@
         hsl(226 100% 86% / 0.06),
         transparent 82%
     );
-    filter: blur(36px) saturate(165%);
+    filter: blur(var(--ambient-blur-soft, 146px)) saturate(165%);
     mix-blend-mode: screen;
 
-    animation: ambient-nebula-front 180s var(--ease-fluid) infinite reverse;
+    animation: ambient-nebula-front 180s var(--ease-fluid, ease-in-out) infinite reverse;
 }
 .ambient-vignette
 {
@@ -293,19 +291,19 @@
 }
 
 /* AMBIENTBACKGROUND ANIMATIONS. */
-@keyframes ambient-stars-far-drift
+@keyframes ambient-stars-far
 {
     to { transform: translate3d(24px, -18px, 0); }
 }
-@keyframes ambient-stars-mid-drift
+@keyframes ambient-stars-mid
 {
     to { transform: translate3d(-28px, 20px, 0); }
 }
-@keyframes ambient-stars-near-drift
+@keyframes ambient-stars-near
 {
     to { transform: translate3d(-36px, 24px, 0); }
 }
-@keyframes ambient-stars-bright-drift
+@keyframes ambient-stars-bright
 {
     to { transform: translate3d(-20px, -28px, 0); }
 }
@@ -346,9 +344,7 @@
 /* LIGHT THEME STYLES. */
 :root[data-theme="light"] .ambient-space
 {
-    .ambient-space
-    {
-        background: radial-gradient(
+    background: radial-gradient(
             ellipse 55% 65% at 5% 35%,
             hsl(195 85% 78% / 0.32),
             transparent 78%
@@ -359,7 +355,6 @@
             transparent 80%
         ),
         linear-gradient(125deg, #eaf2fb 0%, #f3f1fb 52%, #f8edf7 100%);
-    }
 }
 :root[data-theme="light"] .ambient-stars
 {
