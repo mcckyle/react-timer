@@ -1,16 +1,32 @@
 //File name: formatDuration.jsx
 //Author: Kyle McColgan
-//Date: 11 November 2026
+//Date: 29 December 2026
 //Description: This file contains a custom time formatting helpers built for the timer React project.
+
+function getTotalSeconds(ms)
+{
+    return Number.isFinite(ms) ? Math.max(0, Math.floor(ms / 1000)) : 0;
+}
+
+function pad(value)
+{
+    return String(value).padStart(2, "0");
+}
+
+export function splitDuration(ms)
+{
+    const totalSeconds = getTotalSeconds(ms);
+
+    return {
+        hours: Math.floor(totalSeconds / 3600),
+        minutes: Math.floor((totalSeconds % 3600) / 60),
+        seconds: totalSeconds % 60,
+    };
+}
 
 export function formatDuration(ms)
 {
-    const totalSeconds = Math.floor(ms / 1000);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    const pad = (n) => String(n).padStart(2, "0");
+    const { hours, minutes, seconds } = splitDuration(ms);
 
     if (hours > 0)
     {
@@ -21,7 +37,7 @@ export function formatDuration(ms)
         return `${minutes}:${pad(seconds)}`;
     }
 
-    return `${seconds}`;
+    return String(seconds);
 }
 
 export function formatTime(date)
@@ -36,15 +52,4 @@ export function toValidDate(value)
 {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? null : date;
-}
-
-export function splitDuration(ms)
-{
-    const totalSeconds = Math.floor(ms / 1000);
-
-    return {
-        hours: Math.floor(totalSeconds / 3600),
-        minutes: Math.floor((totalSeconds % 3600) / 60),
-        seconds: totalSeconds % 60,
-    };
 }
