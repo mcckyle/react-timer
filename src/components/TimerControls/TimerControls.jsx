@@ -1,6 +1,6 @@
 //File name: TimerControls.jsx
 //Author: Kyle McColgan
-//Date: 18 November 2026
+//Date: 29 December 2026
 //Description: This file contains the timer controls for the timer React project.
 
 import "./TimerControls.css";

@@ -1,6 +1,6 @@
 //File name: useKeyboardShortcuts.js
 //Author: Kyle McColgan
-//Date: 12 November 2026
+//Date: 29 December 2026
 //Description: This file contains the keyboard shortcuts implementation for the timer React project.
 
 import { useEffect } from "react";
@@ -27,7 +27,7 @@ export function useKeyboardShortcuts({
 
             if ((target instanceof Element) && (target.closest(
                 'input, textarea, select, button, a[href], ' + '[contenteditable]:not([contenteditable="false"]), ' +
-                '[role="button"]'
+                '[role="button"], [role="textbox"]'
             )))
             {
                 return;

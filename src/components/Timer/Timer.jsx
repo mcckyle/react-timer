@@ -1,9 +1,9 @@
 //File name: Timer.jsx
 //Author: Kyle McColgan
-//Date: 9 December 2026
+//Date: 29 December 2026
 //Description: This file contains the parent timer component for the timer React project.
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useTimer } from "../../hooks/useTimer";
 import { useAmbientEngine } from "../../hooks/useAmbientEngine";
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
@@ -70,21 +70,21 @@ function Timer()
     return () => window.clearTimeout(timeoutId);
   }, [timeLeft]);
 
-  const handleSelectDuration = (value) =>
+  const handleSelectDuration = useCallback((value) =>
   {
     setDuration(value);
     setTimeLeft(value);
-  };
+  }, [setDuration, setTimeLeft]);
 
-  const toggleMode = () =>
+  const toggleMode = useCallback(() =>
   {
     setMode((current) => current === "digital" ? "visual" : "digital");
-  };
+  }, []);
 
-  const toggleHistory = () =>
+  const toggleHistory = useCallback(() =>
   {
     setShowHistory((current) => !current);
-  };
+  }, []);
 
   useKeyboardShortcuts({
     running,

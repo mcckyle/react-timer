@@ -54,9 +54,7 @@ function getInitialTheme()
 
 function applyTheme(theme)
 {
-  const root = document.documentElement;
-
-  root.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
 
   //Keep browser chrome synchronized with the application.
   const themeColor = THEME_COLORS[theme];
@@ -86,7 +84,7 @@ export function ThemeProvider({ children })
   const [theme, setTheme] = useState(initialTheme.theme);
   const hasManualTheme = useRef(initialTheme.manual);
 
-  //Synchronize the document with React state.
+  //Synchronize application and browser appearance.
   useLayoutEffect(() =>
   {
     applyTheme(theme);
@@ -101,8 +99,7 @@ export function ThemeProvider({ children })
     setTheme(nextTheme);
   }, [theme]);
 
-  //Follow operating-system preferences until
-  //the user explicitly selects an application theme.
+  //Follow operating-system preferences until manually overridden.
   useEffect(() =>
   {
     if (hasManualTheme.current)
@@ -135,15 +132,11 @@ export function ThemeProvider({ children })
     }
 
     //Legacy browser support.
-    if (media.addListener)
-    {
-      media.addListener(handleSystemTheme);
-      return () => media.removeListener(handleSystemTheme);
-    }
+    media.addListener(handleSystemTheme);
+    return () => media.removeListener(handleSystemTheme);
   }, []);
 
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => ({
       theme,
       toggleTheme
     }), [theme, toggleTheme]

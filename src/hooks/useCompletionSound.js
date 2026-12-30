@@ -1,6 +1,6 @@
 //File name: useCompletionSound.js
 //Author: Kyle McColgan
-//Date: 12 November 2026
+//Date: 29 December 2026
 //Description: This file contains the completion sound hook implementation for the timer React project.
 
 import { useEffect, useRef } from "react";
@@ -44,13 +44,10 @@ export function useCompletionSound(trigger)
             //Restart playback if the sound is triggered again.
             audio.currentTime = 0;
 
-            //Playback failure must never interrupt timer completion.
             const playback = audio.play();
 
-            if ((playback) && (typeof playback.catch === "function"))
-            {
-                playback.catch(() => {});
-            }
+            //Playback failure must never interrupt timer completion.
+            playback?.catch(() => {});
         }
         catch
         {
@@ -61,7 +58,8 @@ export function useCompletionSound(trigger)
     //Release the audio resource when the hook unmounts.
     useEffect(() =>
     {
-        return () => {
+        return () =>
+        {
             const audio = audioRef.current;
 
             if (!audio)
